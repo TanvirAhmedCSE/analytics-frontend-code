@@ -242,3 +242,35 @@ td select { width: auto; min-width: 110px; padding-top: 6px; padding-bottom: 6px
   .sidebar, .sidebar.open { transition: none; }
   .spinner { animation-duration: 1.6s; }
 }
+
+/* ---------- custom dropdown (Chrome / Edge; other browsers keep the normal list) ---------- */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) { appearance: base-select; }
+
+  select { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-right: 12px; background-image: none; cursor: pointer; }
+  select:disabled { cursor: not-allowed; }
+  select::picker-icon {
+    content: ''; width: 12px; height: 8px; flex-shrink: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2367748e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: rotate 0.15s;
+  }
+  select:open::picker-icon { rotate: 180deg; }
+
+  ::picker(select) {
+    min-width: anchor-size(width);
+    max-height: 300px;
+    margin-top: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: var(--r);
+    background: var(--surface);
+    box-shadow: 0 10px 32px rgba(52, 71, 103, 0.2);
+  }
+
+  option { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: var(--r-sm); font: inherit; font-size: 0.88rem; color: var(--ink); cursor: pointer; }
+  option[value=''] { color: var(--faint); }
+  option:hover, option:focus-visible { background: var(--bg); outline: none; }
+  option:checked { background: var(--dark); color: #fff; font-weight: 600; }
+  option::checkmark { display: none; }
+}
