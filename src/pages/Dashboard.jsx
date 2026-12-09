@@ -192,6 +192,9 @@ export default function Dashboard() {
         </div>
         <div className="actions">
           <select value={datasetId} onChange={(e) => setDatasetId(e.target.value)} aria-label="Dataset">
+            <button type="button">
+              <selectedcontent />
+            </button>
             {datasets.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.name} ({d.rowCount.toLocaleString('en-US')} rows)
