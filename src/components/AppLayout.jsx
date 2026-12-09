@@ -6,6 +6,17 @@ import { APP_NAME } from '../config';
 const PHONE_QUERY = '(max-width: 800px)';
 const isPhone = () => window.matchMedia(PHONE_QUERY).matches;
 
+const icon = (d) => (
+  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    {d}
+  </svg>
+);
+const ICONS = {
+  dashboard: icon(<path d="M3 16V9m5 7V4m5 12v-5m4 5H2" />),
+  users: icon(<path d="M7 9a3 3 0 100-6 3 3 0 000 6zm-5 8a5 5 0 0110 0M14 9a2.5 2.5 0 100-5m1.5 8.2A4.5 4.5 0 0118 16" />),
+  settings: icon(<path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM16 10l1.4-1-1.2-2-1.7.4a5.5 5.5 0 00-1.4-.8L12.7 5h-2.4l-.4 1.6c-.5.2-1 .5-1.4.8L6.8 6.9l-1.2 2L7 10l-1.4 1 1.2 2 1.7-.4c.4.3.9.6 1.4.8l.4 1.6h2.4l.4-1.6c.5-.2 1-.5 1.4-.8l1.7.4 1.2-2L16 10z" />),
+};
+
 export default function AppLayout() {
   const { user, loading, logout } = useAuth();
   const { pathname } = useLocation();
@@ -85,10 +96,16 @@ export default function AppLayout() {
         <div className="brand">{APP_NAME}</div>
         <nav>
           <NavLink to="/" end>
-            Dashboard
+            {ICONS.dashboard} Dashboard
           </NavLink>
-          {user.role === 'ADMIN' && <NavLink to="/users">Users</NavLink>}
-          <NavLink to="/settings">Settings</NavLink>
+          {user.role === 'ADMIN' && (
+            <NavLink to="/users">
+              {ICONS.users} Users
+            </NavLink>
+          )}
+          <NavLink to="/settings">
+            {ICONS.settings} Settings
+          </NavLink>
         </nav>
         <div className="user-block">
           <div className="avatar">{initial}</div>
