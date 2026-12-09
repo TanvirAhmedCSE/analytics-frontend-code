@@ -10,6 +10,7 @@ import { exportElementToPdf, filenameFromResponse, saveBlob } from '../lib/expor
 import { describeFilters, emptyFilters, toApiFilters } from '../lib/filters';
 
 const AGGREGATIONS = ['avg', 'sum', 'min', 'max'];
+const AGG_LABEL = { avg: 'Average', sum: 'Total', min: 'Lowest', max: 'Highest' };
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -185,7 +186,10 @@ export default function Dashboard() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Dashboard</h1>
+        <div>
+          <h1>Dashboard</h1>
+          <p className="muted">Filter your data and watch every chart and number update.</p>
+        </div>
         <div className="actions">
           <select value={datasetId} onChange={(e) => setDatasetId(e.target.value)} aria-label="Dataset">
             {datasets.map((d) => (
@@ -268,16 +272,23 @@ export default function Dashboard() {
           <>
             <div className="report-head">
               <h2>{meta.name}</h2>
-              <p className="muted small">{describeFilters(filters)}</p>
             </div>
             <KpiCards data={result} />
             <section className="card chart-card">
               <h3>
                 {result.chart.yColumn
-                  ? `${result.chart.aggregation} of ${result.chart.yColumn} by ${result.chart.xColumn}`
+                  ? `${AGG_LABEL[result.chart.aggregation] ?? result.chart.aggregation} ${result.chart.yColumn} by ${result.chart.xColumn}`
                   : `Count by ${result.chart.xColumn}`}
               </h3>
+              <p className="chart-sub">{result.filteredRows.toLocaleString('en-US')} rows included</p>
               <ChartPanel chart={result.chart} type={chartType} />
+              <p className="card-foot">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                  <circle cx="8" cy="8" r="6" />
+                  <path d="M8 4.5V8l2.2 1.4" />
+                </svg>
+                {describeFilters(filters)}
+              </p>
             </section>
           </>
         ) : (
@@ -288,6 +299,7 @@ export default function Dashboard() {
       {meta && (
         <section className="card">
           <h3>Data preview</h3>
+          <p className="chart-sub">The first rows that match your filters.</p>
           <DataTable key={`${meta.id}:${JSON.stringify(apiFilters)}`} datasetId={meta.id} filters={apiFilters} />
         </section>
       )}

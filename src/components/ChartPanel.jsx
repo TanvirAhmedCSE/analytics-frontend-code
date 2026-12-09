@@ -3,7 +3,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
   Line,
   LineChart,
   Pie,
@@ -14,14 +13,13 @@ import {
   YAxis,
 } from 'recharts';
 
-const COLORS = ['#0b57d0', '#e8710a', '#188038', '#a142f4', '#d93025', '#12b5cb', '#f9ab00', '#e52592', '#5f6368', '#7cb342'];
+const COLORS = ['#43a047', '#344767', '#fb8c00', '#1a73e8', '#e91e63', '#00acc1', '#8e24aa', '#f44336', '#7b809a', '#ffb300'];
 
 // presentation only
-const TICK = { fontSize: 12, fill: '#5f6368' };
-const AXIS_LINE = { stroke: '#dadce0' };
-const GRID = '#e8eaed';
-const TOOLTIP_STYLE = { border: '1px solid #dadce0', borderRadius: 8, boxShadow: '0 1px 3px rgba(60, 64, 67, 0.2)', fontSize: 13 };
-const LEGEND_STYLE = { fontSize: 13, color: '#5f6368' };
+const TICK = { fontSize: 12, fill: '#67748e' };
+const AXIS_LINE = { stroke: '#e9ecef' };
+const GRID = '#e9ecef';
+const TOOLTIP_STYLE = { border: 'none', borderRadius: 8, boxShadow: '0 4px 20px rgba(52, 71, 103, 0.18)', fontSize: 13 };
 
 export default function ChartPanel({ chart, type }) {
   const data = chart.data;
@@ -49,7 +47,7 @@ export default function ChartPanel({ chart, type }) {
                 stroke="#ffffff"
                 isAnimationActive={false}
                 label={({ value, x, y, textAnchor }) => (
-                  <text x={x} y={y} textAnchor={textAnchor} dominantBaseline="central" fill="#1f1f1f" fontSize={12} fontWeight={600}>
+                  <text x={x} y={y} textAnchor={textAnchor} dominantBaseline="central" fill="#344767" fontSize={12} fontWeight={600}>
                     {value}
                   </text>
                 )}
@@ -67,7 +65,6 @@ export default function ChartPanel({ chart, type }) {
               <XAxis dataKey="label" minTickGap={24} tick={TICK} axisLine={AXIS_LINE} tickLine={false} />
               <YAxis tick={TICK} axisLine={false} tickLine={false} />
               <Tooltip contentStyle={TOOLTIP_STYLE} />
-              <Legend wrapperStyle={LEGEND_STYLE} />
               <Line
                 type="monotone"
                 dataKey="value"
@@ -83,9 +80,8 @@ export default function ChartPanel({ chart, type }) {
               <CartesianGrid stroke={GRID} vertical={false} />
               <XAxis dataKey="label" interval="preserveStartEnd" minTickGap={8} tick={TICK} axisLine={AXIS_LINE} tickLine={false} />
               <YAxis tick={TICK} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: '#f1f3f4' }} />
-              <Legend wrapperStyle={LEGEND_STYLE} />
-              <Bar dataKey="value" name={seriesName} fill={COLORS[0]} radius={[6, 6, 0, 0]} isAnimationActive={false} />
+              <Tooltip contentStyle={TOOLTIP_STYLE} cursor={{ fill: '#f0f2f5' }} />
+              <Bar dataKey="value" name={seriesName} fill={COLORS[0]} radius={[4, 4, 0, 0]} isAnimationActive={false} />
             </BarChart>
           )}
         </ResponsiveContainer>
