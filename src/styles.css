@@ -274,3 +274,34 @@ td select { width: auto; min-width: 110px; padding-top: 6px; padding-bottom: 6px
   option:checked { background: var(--dark); color: #fff; font-weight: 600; }
   option::checkmark { display: none; }
 }
+
+/* Dataset dropdown: one line, "…" at the end, never wider than the screen */
+.actions select {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 380px;
+  max-width: 100%;
+  padding-right: 34px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2367748e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+.actions select option {
+  display: block;
+  padding: revert;
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  white-space: normal;
+}
+.actions select option:checked { background: var(--line); font-weight: 600; }
+
+@media (max-width: 800px) {
+  .page-head .actions { width: 100%; }
+  .actions select { width: 100%; flex: 1 1 100%; }
+}
