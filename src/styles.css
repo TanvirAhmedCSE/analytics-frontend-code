@@ -142,8 +142,8 @@ input[type='file']::file-selector-button { margin-right: 12px; padding: 6px 14px
 .crumbs .sep { color: var(--faint); }
 .topbar-user { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 0.88rem; font-weight: 600; color: var(--ink); }
 .menu-btn { display: none; width: 40px; height: 40px; padding: 0; align-items: center; justify-content: center; background: var(--surface); border: 0; border-radius: var(--r-sm); box-shadow: var(--shadow); color: var(--ink); cursor: pointer; }
-.sidebar-close { position: absolute; top: 20px; right: 14px; width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--bg); color: var(--muted); border: 0; cursor: pointer; }
-.sidebar-close:hover { background: var(--line-strong); }
+.sidebar-close { position: absolute; top: 50%; right: -14px; transform: translateY(-50%); z-index: 5; width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow); cursor: pointer; }
+.sidebar-close:hover { background: var(--bg); }
 .backdrop { display: none; }
 
 .content { padding: 12px 28px 36px; min-width: 0; flex: 1; }
@@ -152,7 +152,7 @@ input[type='file']::file-selector-button { margin-right: 12px; padding: 6px 14px
 .page-head p { margin: 0; }
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .actions select { width: auto; max-width: 300px; }
-.settings-card { max-width: 560px; }
+.page > h1 + .card { margin-top: 20px; }
 .settings-card .form > .btn { align-self: flex-start; }
 
 /* ---------- dashboard ---------- */
