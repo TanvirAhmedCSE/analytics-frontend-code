@@ -1,4 +1,4 @@
-# Analytics Frontend
+# Analytics Frontend Setup
 
 npm install
 cp .env.example .env     
