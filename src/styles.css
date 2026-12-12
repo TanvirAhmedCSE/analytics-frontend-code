@@ -55,6 +55,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btn-link:hover:not(:disabled) { filter: none; background: var(--bg); }
 .btn-danger { background: var(--surface); color: var(--danger); border: 1px solid #f1c4c0; box-shadow: none; }
 .btn-danger:hover:not(:disabled) { filter: none; background: var(--danger-soft); }
+.btn-demo { background: var(--info); box-shadow: 0 4px 10px rgba(26, 115, 232, 0.28); }
+.btn-demo:hover:not(:disabled) { filter: brightness(1.1); }
 .btn .spinner { border-color: rgba(255, 255, 255, 0.4); border-top-color: #fff; }
 .btn-ghost .spinner, .btn-link .spinner { border-color: var(--line-strong); border-top-color: var(--ink); }
 

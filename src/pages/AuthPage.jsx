@@ -4,6 +4,8 @@ import { api } from '../api';
 import { useAuth } from '../auth';
 import AuthShell from '../components/AuthShell';
 
+const DEMO_URL = 'https://player.cloudinary.com/embed/?cloud_name=zojdyo06&public_id=demo-vid1_o05hbg';
+
 export default function AuthPage({ mode }) {
   const { user, login } = useAuth();
   const navigate = useNavigate();
@@ -112,6 +114,14 @@ export default function AuthPage({ mode }) {
             'Log in'
           )}
         </button>
+        {!isRegister && (
+          <a className="btn btn-demo" href={DEMO_URL} target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M6 3.5v13l10-6.5z" />
+            </svg>
+            Watch Demo
+          </a>
+        )}
       </form>
       <p className="switch">
         {isRegister ? (
