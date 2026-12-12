@@ -79,6 +79,10 @@ input[type='file']::file-selector-button { margin-right: 12px; padding: 6px 14px
 
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; font-weight: 600; color: var(--ink); min-width: 150px; }
 .field.narrow { min-width: 80px; max-width: 110px; }
+.pw-wrap { position: relative; }
+.pw-wrap input { padding-right: 44px; }
+.pw-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.pw-toggle:hover { color: var(--ink); background: var(--bg); }
 .form { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
 .row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .link-right { align-self: flex-end; font-size: 0.86rem; margin-top: -6px; }

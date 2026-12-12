@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
 import AuthShell from '../components/AuthShell';
+import PasswordInput from '../components/PasswordInput';
 
 const DEMO_URL = 'https://player.cloudinary.com/embed/?cloud_name=zojdyo06&public_id=demo-vid1_o05hbg';
 
@@ -87,8 +88,7 @@ export default function AuthPage({ mode }) {
         </label>
         <label className="field">
           <span>Password</span>
-          <input
-            type="password"
+          <PasswordInput
             required
             minLength={6}
             maxLength={72}

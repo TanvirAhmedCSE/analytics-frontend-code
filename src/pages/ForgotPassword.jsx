@@ -5,6 +5,7 @@ import { useAuth } from '../auth';
 import AuthShell from '../components/AuthShell';
 import CodeInput from '../components/CodeInput';
 import { useCountdown } from '../useCountdown';
+import PasswordInput from '../components/PasswordInput';
 
 const NOTE = 'The code expires in 10 minutes. Check your spam folder if you do not see it.';
 
@@ -117,27 +118,11 @@ export default function ForgotPassword() {
           <CodeInput value={code} onChange={setCode} />
           <label className="field">
             <span>New password</span>
-            <input
-              type="password"
-              required
-              minLength={6}
-              maxLength={72}
-              autoComplete="new-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <PasswordInput required minLength={6} maxLength={72} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} />
           </label>
           <label className="field">
             <span>Confirm new password</span>
-            <input
-              type="password"
-              required
-              minLength={6}
-              maxLength={72}
-              autoComplete="new-password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-            />
+            <PasswordInput required minLength={6} maxLength={72} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </label>
           {error && <div className="alert alert-error">{error}</div>}
           {info && <div className="alert alert-info">{info}</div>}

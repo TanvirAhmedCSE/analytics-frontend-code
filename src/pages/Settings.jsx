@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
+import PasswordInput from '../components/PasswordInput';
 
 // messages look like { kind: 'info' | 'error', text: string }
 export default function Settings() {
@@ -78,37 +79,15 @@ export default function Settings() {
         <form className="form" onSubmit={changePassword}>
           <label className="field">
             <span>Current password</span>
-            <input
-              type="password"
-              required
-              autoComplete="current-password"
-              value={current}
-              onChange={(e) => setCurrent(e.target.value)}
-            />
+            <PasswordInput required autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
           </label>
           <label className="field">
             <span>New password</span>
-            <input
-              type="password"
-              required
-              minLength={6}
-              maxLength={72}
-              autoComplete="new-password"
-              value={next}
-              onChange={(e) => setNext(e.target.value)}
-            />
+            <PasswordInput required minLength={6} maxLength={72} autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} />
           </label>
           <label className="field">
             <span>Confirm new password</span>
-            <input
-              type="password"
-              required
-              minLength={6}
-              maxLength={72}
-              autoComplete="new-password"
-              value={confirm}
-              onChange={(e) => setConfirm(e.target.value)}
-            />
+            <PasswordInput required minLength={6} maxLength={72} autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} />
           </label>
           {pwMsg && <div className={`alert alert-${pwMsg.kind}`}>{pwMsg.text}</div>}
           <div className="row">
