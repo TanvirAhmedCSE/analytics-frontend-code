@@ -1,4 +1,4 @@
-/* ---------- tokens ---------- */
+/*  tokens  */
 :root {
   --bg: #f0f2f5;
   --surface: #ffffff;
@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 :focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
 
-/* ---------- buttons & inputs ---------- */
+/*  buttons & inputs  */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 10px 22px; border: 0; border-radius: var(--r-sm);
@@ -100,7 +100,7 @@ input[type='file']::file-selector-button { margin-right: 12px; padding: 6px 14px
 .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 1.05rem; color: var(--ink); }
 .brand::before { content: ''; width: 30px; height: 30px; flex-shrink: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23191919'/%3E%3Crect x='7' y='16' width='4.5' height='9' rx='1.2' fill='%2343a047'/%3E%3Crect x='13.75' y='11' width='4.5' height='14' rx='1.2' fill='%23fff'/%3E%3Crect x='20.5' y='6' width='4.5' height='19' rx='1.2' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat; }
 
-/* ---------- auth ---------- */
+/*  auth  */
 .auth-wrap { min-height: 100vh; display: grid; grid-template-columns: minmax(380px, 5fr) 6fr; gap: 16px; padding: 16px; }
 .auth-side { background: var(--dark); color: #d4d9e3; border-radius: var(--r); padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 28px; box-shadow: var(--shadow); }
 .auth-side .brand { color: #fff; margin-bottom: 12px; }
@@ -117,7 +117,7 @@ input[type='file']::file-selector-button { margin-right: 12px; padding: 6px 14px
 .switch { margin-top: 22px; text-align: center; font-size: 0.9rem; color: var(--muted); }
 .code-input { text-align: center; font-size: 1.7rem; font-weight: 700; letter-spacing: 0.5rem; padding: 12px; font-variant-numeric: tabular-nums; }
 
-/* ---------- layout ---------- */
+/*  layout  */
 .splash { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--muted); }
 .shell { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
 .main { min-width: 0; display: flex; flex-direction: column; }
@@ -161,7 +161,7 @@ input[type='file']::file-selector-button { margin-right: 12px; padding: 6px 14px
 .page > h1 + .card { margin-top: 20px; }
 .settings-card .form > .btn { align-self: flex-start; }
 
-/* ---------- dashboard ---------- */
+/*  dashboard  */
 .filter-row, .controls { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
 .field-group { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
 
@@ -212,7 +212,7 @@ td select { width: auto; min-width: 110px; padding-top: 6px; padding-bottom: 6px
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 0.86rem; }
 .pager-short { display: none; }
 
-/* ---------- responsive ---------- */
+/*  responsive  */
 /* desktop / tablet: sidebar hidden */
 @media (min-width: 801px) {
   .shell.collapsed { grid-template-columns: 1fr; }
@@ -249,7 +249,7 @@ td select { width: auto; min-width: 110px; padding-top: 6px; padding-bottom: 6px
   .spinner { animation-duration: 1.6s; }
 }
 
-/* ---------- custom dropdown (Chrome / Edge; other browsers keep the normal list) ---------- */
+/*  custom dropdown (Chrome / Edge; other browsers keep the normal list)  */
 @supports (appearance: base-select) {
   select,
   ::picker(select) { appearance: base-select; }
