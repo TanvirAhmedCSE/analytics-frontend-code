@@ -5,7 +5,7 @@ import { useAuth } from '../auth';
 import AuthShell from '../components/AuthShell';
 import PasswordInput from '../components/PasswordInput';
 
-const DEMO_URL = 'https://player.cloudinary.com/embed/?cloud_name=zojdyo06&public_id=demo-vid1_o05hbg';
+const DEMO_URL = 'https://player.cloudinary.com/embed/?cloud_name=zojdyo06&public_id=analytics-demo1_uqsn2z';
 
 export default function AuthPage({ mode }) {
   const { user, login } = useAuth();
